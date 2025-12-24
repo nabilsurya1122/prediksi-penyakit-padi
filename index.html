@@ -1,0 +1,84 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prediksi Penyakit Padi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <img src="icon-padi.png" alt="logo padi" width="42" height="42" style="border-radius:8px;" />
+      <div>
+        <h1>Prediksi Penyakit Padi</h1>
+        <div class="small">Unggah foto daun/padi, lalu klik <strong>Analisis</strong> untuk melihat dugaan penyakit, penyebab, dan hama terkait.</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="preview" id="preview">
+          <div style="text-align:center;color:var(--muted);padding:12px">
+            <div style="font-weight:700">Preview Foto</div>
+            <div class="small">(Unggah foto daun/hamparan padi)</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label class="btn" for="fileInput">Pilih Foto</label>
+          <input id="fileInput" type="file" accept="image/*" />
+          <button id="analyzeBtn" class="btn secondary">Analisis</button>
+        </div>
+
+        <canvas id="work" style="display:none"></canvas>
+
+        <div class="section small">
+          <div class="badge">Metode: Menggunakan CNN (Convolutional Neural Network)</div>
+        </div>
+
+        <div class="section small">
+          <strong>Catatan:</strong> CNN bekerja dengan cara mengekstraksi fitur penting dari gambar. Misalnya tepi, warna, bentuk, atau pola tanpa harus memberi tahu algoritma fitur-fitur tersebut secara manual.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result" id="result">
+          <div class="small">Hasil analisis akan muncul di sini.</div>
+        </div>
+
+        <div class="section">
+          <details>
+            <summary class="small">Bagaimana website bekerja (klik untuk buka)</summary>
+            <div class="small" style="margin-top:8px">
+              <ul>
+                <li>Gambar diproses pada canvas untuk mengambil sampel warna dan mendeteksi area gelap/kuning/coklat.</li>
+                <li>Heuristik sederhana mencocokkan pola warna ke beberapa penyakit padi umum (contoh: Brown Spot, Blast, Bacterial Leaf Blight, Sheath Blight). </li>
+                <li>Hasil memberikan nama penyakit dugaan, penyebab biologis/lingkungan, jenis hama yang sering terkait, dan rekomendasi tindakan.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="section">
+          <strong>Daftar penyakit yang didukung :</strong>
+          <ul class="small" style="margin-top:8px">
+            <li>Brown spot (Cercospora)</li>
+            <li>Blast (Pyricularia grisea)</li>
+            <li>Bacterial leaf blight (Xanthomonas oryzae pv. oryzae)</li>
+            <li>Sheath blight (Rhizoctonia solani)</li>
+            <li>Serangan hama umum: Brown planthopper, Stem borer</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <footer class="small">Identifikasi Penyakit Tanaman Padi Menggunakan Metode CNN. <a href="https://forms.gle/zyKUfVdmEELzpi5R6">Beri Penilaian disini</a></footer>
+  </div>
+  
+<script src="script.js"></script>
+</body>
+</html>
